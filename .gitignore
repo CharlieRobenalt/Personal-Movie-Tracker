@@ -218,3 +218,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SQLite database files (keep personal watch logs local)
+*.db
+*.sqlite
+*.sqlite3
+
+# macOS folder metadata
+.DS_Store
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
