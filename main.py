@@ -18,6 +18,14 @@ def takeMovieTitleInput():
         else:
             print("Invalid input. Please enter a non-empty movie title.")
 
+def takeReleaseYearInput():
+    while True:
+        release_year = input("Enter the movie release year (YYYY): ").strip()
+        if release_year.isdigit() and len(release_year) == 4:
+            return release_year
+        else:
+            print("Invalid input. Please enter a valid year in YYYY format.")
+
 def takeWatchStatusInput():
     while True:
         watch_status = input("Have you watched the movie? (Y/N): ").strip().upper()
@@ -29,19 +37,19 @@ def takeWatchStatusInput():
 def takeWatchDateInput():
     invalidYear = True
     while invalidYear:
-        watch_year = input("Enter the release year (YYYY): ").strip()
+        watch_year = input("Enter the watch year (YYYY): ").strip()
         if watch_year.isdigit() and len(watch_year) == 4:
             invalidYear = False
-            return watch_year
+            break
         else:
             print("Invalid input. Please enter a valid year in YYYY format.")
 
     invalidMonth = True
     while invalidMonth:
-            watch_month = input("Enter the release month (MM): ").strip()
+            watch_month = input("Enter the watch month (MM): ").strip()
             if watch_month.isdigit() and 1 <= int(watch_month) <= 12:
                 invalidMonth = False
-                return watch_month
+                break
             else:
                 print("Invalid input. Please enter a valid month in MM format.")
 
@@ -55,18 +63,62 @@ def takeRatingInput():
         else:
             print("Invalid input. Please enter a number between 1 and 5.")
 
+def takeMovieDirectorInput():
+    addDirector = input("Would you like to add a director? (Y/N): ").strip().upper()
+    if addDirector == 'Y':
+        while True:
+            director = input("Enter the movie director's name: ").strip()
+            if director:
+                return director
+            else:
+                print("Invalid input. Please enter a non-empty director name.")
+
+def takeMovieActorsInput():
+    addActors = input("Would you like to add actors? (Y/N): ").strip().upper()
+    if addActors == 'Y':
+        actors = []
+        while True:
+            actor = input("Enter an actor's name (or type 'done' to finish): ").strip()
+            if actor.lower() == 'done':
+                break
+            elif actor:
+                actors.append(actor)
+            else:
+                print("Invalid input. Please enter a non-empty actor name.")
+        return actors
+
+def takeMovieGenreInput():
+    addGenre = input("Would you like to add a genre? (Y/N): ").strip().upper()
+    if addGenre == 'Y':
+        while True:
+            genre = input("Enter the movie genre: ").strip()
+            if genre:
+                return genre
+            else:
+                print("Invalid input. Please enter a non-empty genre.")
+
 def Begin_Promt():
     print("Welcome: Would you like to add a movie? (Y/N)")
     return takeYNinput()
 
 def add_movie():
     movie_title = takeMovieTitleInput()
-    watch_status = takeYNinput()
+    movie_release_year = takeReleaseYearInput()
+    watch_status = takeWatchStatusInput()
     if watch_status == 'Y':
         watch_year, watch_month = takeWatchDateInput()
         watch_rating = takeRatingInput()
-    # Here you can add code to save the movie details to a database or a file
-    print(f"Movie '{movie_title}' ({watch_year}-{watch_month}) added successfully!")
+    else:
+        watch_year, watch_month = None, None
+        watch_rating = None
+    movie_director = takeMovieDirectorInput()
+    movie_actors = takeMovieActorsInput()
+    movie_genre = takeMovieGenreInput()
+
+    print(f"Movie '{movie_title}' watched on ({watch_month}-{watch_year}) added successfully!")
+    print(f"Director: {movie_director}")
+    print(f"Actors: {', '.join(movie_actors) if movie_actors else 'None'}")
+    print(f"Genre: {movie_genre if movie_genre else 'None'}")
 
 
 add = Begin_Promt()
