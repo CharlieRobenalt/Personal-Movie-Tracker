@@ -1,6 +1,7 @@
 ### 
 # Begin by setting up via terminal input.
 ###
+from src.logger import save_movie
 
 def takeYNinput():
     while True:
@@ -53,7 +54,7 @@ def takeWatchDateInput():
             else:
                 print("Invalid input. Please enter a valid month in MM format.")
 
-    return watch_year, watch_month
+    return int(watch_year), int(watch_month)
 
 def takeRatingInput():
     while True:
@@ -120,9 +121,13 @@ def add_movie():
     print(f"Actors: {', '.join(movie_actors) if movie_actors else 'None'}")
     print(f"Genre: {movie_genre if movie_genre else 'None'}")
 
+    watch_date = f"{watch_year}-{watch_month:02d}"
+    save_movie(movie_title, watch_date, watch_rating)
+
 
 add = Begin_Promt()
 if add == 'Y':
     add_movie()
+
 else:
     print("No movie added. Exiting the program.")
