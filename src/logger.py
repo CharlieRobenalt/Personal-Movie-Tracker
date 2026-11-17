@@ -12,8 +12,25 @@ def save_movie(title, watch_date, rating, director_name, cast_names, genre_name)
         (title, watch_date, rating)
     )
     movie_id = cursor.lastrowid  # Get the ID of the newly inserted movie
+
     # Add the director to the database and get their ID
     director_id = get_or_create_person(cursor, director_name.strip().title())
+
+    # Use director_id and movie_id to insert into movie_credits
+    cursor.execute(
+        "INSERT OR IGNORE INTO movie_credits (movie_id, person_id, role) VALUES (?, ?, 'director');",
+        (movie_id, director_id)
+    )
+
+    # Add each actor to the database and get their IDs
+    for actor_name in cast_names:
+        actor_id = get_or_create_person(cursor, actor_name.strip().title())
+        # Use actor_id and movie_id to insert into movie_credits
+        cursor.execute(
+            "INSERT OR IGNORE INTO movie_credits (movie_id, person_id, role) VALUES (?, ?, 'actor');",
+            (movie_id, actor_id)
+        )
+
 
     # Save changes and close the connection
     conn.commit()

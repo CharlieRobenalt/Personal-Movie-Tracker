@@ -91,12 +91,16 @@ def takeMovieActorsInput():
 def takeMovieGenreInput():
     addGenre = input("Would you like to add a genre? (Y/N): ").strip().upper()
     if addGenre == 'Y':
+        genres = []
         while True:
-            genre = input("Enter the movie genre: ").strip()
-            if genre:
-                return genre
+            genre = input("Enter the movie genre( or type 'done' to finish): ").strip()
+            if genre.lower() == 'done':
+                break
+            elif genre:
+                genres.append(genre)
             else:
                 print("Invalid input. Please enter a non-empty genre.")
+    return genres
 
 def Begin_Promt():
     print("Welcome: Would you like to add a movie? (Y/N)")
@@ -114,15 +118,15 @@ def add_movie():
         watch_rating = None
     movie_director = takeMovieDirectorInput()
     movie_actors = takeMovieActorsInput()
-    movie_genre = takeMovieGenreInput()
+    movie_genres = takeMovieGenreInput()
 
     print(f"Movie '{movie_title}' watched on ({watch_month}-{watch_year}) added successfully!")
     print(f"Director: {movie_director}")
     print(f"Actors: {', '.join(movie_actors) if movie_actors else 'None'}")
-    print(f"Genre: {movie_genre if movie_genre else 'None'}")
+    print(f"Genres: {', '.join(movie_genres) if movie_genres else 'None'}")
 
     watch_date = f"{watch_year}-{watch_month:02d}"
-    save_movie(movie_title, watch_date, watch_rating, movie_director, movie_actors, movie_genre)
+    save_movie(movie_title, watch_date, watch_rating, movie_director, movie_actors, movie_genres)
 
 
 add = Begin_Promt()
