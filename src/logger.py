@@ -1,26 +1,27 @@
 import sqlite3
 
 # Method to save a movie to the database
-def save_movie(title, watch_date, rating, director_name, cast_names, genre_names):
+def save_movie(title, watch_date, rating, director_name, cast_names, genre_names, movie_release_year):
     # Connect to movies.db
     conn = sqlite3.connect('data/movies.db')
     cursor = conn.cursor()
     cursor.execute("PRAGMA foreign_keys = ON;")
     # Add the movie to the database
     cursor.execute(
-        "INSERT INTO movies (title, watch_date, rating) VALUES (?, ?, ?);",
-        (title, watch_date, rating)
+        "INSERT INTO movies (title, release_year, watch_date, rating) VALUES (?, ?, ?, ?);",
+        (title, movie_release_year, watch_date, rating)
     )
     movie_id = cursor.lastrowid  # Get the ID of the newly inserted movie
 
     # Add the director to the database and get their ID
-    director_id = get_or_create_person(cursor, director_name.strip().title())
+    if director_name:
+        director_id = get_or_create_person(cursor, director_name.strip().title())
 
-    # Use director_id and movie_id to insert into movie_credits
-    cursor.execute(
-        "INSERT OR IGNORE INTO movie_credits (movie_id, person_id, role) VALUES (?, ?, 'director');",
-        (movie_id, director_id)
-    )
+        # Use director_id and movie_id to insert into movie_credits
+        cursor.execute(
+            "INSERT OR IGNORE INTO movie_credits (movie_id, person_id, role) VALUES (?, ?, 'director');",
+            (movie_id, director_id)
+        )
 
     # Add each actor to the database and get their IDs
     for actor_name in cast_names:

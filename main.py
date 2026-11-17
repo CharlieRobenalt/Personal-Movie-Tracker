@@ -23,7 +23,7 @@ def takeReleaseYearInput():
     while True:
         release_year = input("Enter the movie release year (YYYY): ").strip()
         if release_year.isdigit() and len(release_year) == 4:
-            return release_year
+            return int(release_year)
         else:
             print("Invalid input. Please enter a valid year in YYYY format.")
 
@@ -73,6 +73,7 @@ def takeMovieDirectorInput():
                 return director
             else:
                 print("Invalid input. Please enter a non-empty director name.")
+    return None  # Return None if the user chooses not to add a director
 
 def takeMovieActorsInput():
     addActors = input("Would you like to add actors? (Y/N): ").strip().upper()
@@ -127,7 +128,7 @@ def add_movie():
     print(f"Actors: {', '.join(movie_actors) if movie_actors else 'None'}")
     print(f"Genres: {', '.join(movie_genres) if movie_genres else 'None'}")
 
-    save_movie(movie_title, watch_date, watch_rating, movie_director, movie_actors, movie_genres)
+    save_movie(movie_title, watch_date, watch_rating, movie_director, movie_actors, movie_genres, movie_release_year)
 
 
 add = Begin_Promt()
