@@ -122,7 +122,7 @@ def add_movie():
     print(f"Genre: {movie_genre if movie_genre else 'None'}")
 
     watch_date = f"{watch_year}-{watch_month:02d}"
-    save_movie(movie_title, watch_date, watch_rating)
+    save_movie(movie_title, watch_date, watch_rating, movie_director, movie_actors, movie_genre)
 
 
 add = Begin_Promt()

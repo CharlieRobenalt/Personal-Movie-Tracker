@@ -1,7 +1,7 @@
 import sqlite3
 
 # Method to save a movie to the database
-def save_movie(title, watch_date, rating):
+def save_movie(title, watch_date, rating, director_name, cast_names, genre_name):
     # Connect to movies.db
     conn = sqlite3.connect('data/movies.db')
     cursor = conn.cursor()
@@ -11,10 +11,25 @@ def save_movie(title, watch_date, rating):
         "INSERT INTO movies (title, watch_date, rating) VALUES (?, ?, ?);",
         (title, watch_date, rating)
     )
+    movie_id = cursor.lastrowid  # Get the ID of the newly inserted movie
+    # Add the director to the database and get their ID
+    director_id = get_or_create_person(cursor, director_name.strip().title())
+
     # Save changes and close the connection
     conn.commit()
     conn.close()
 
+
+def get_or_create_person(cursor, name):
+    # Check if the person already exists in the database
+    cursor.execute("SELECT person_id FROM people WHERE name = ?", (name,))
+    result = cursor.fetchone()
+    if result:
+        return result[0]  # Return the existing person_id
+    else:
+        # Insert the new person into the database
+        cursor.execute("INSERT INTO people (name) VALUES (?);", (name,))
+        return cursor.lastrowid  # Return the newly created person_id
 
 
 
