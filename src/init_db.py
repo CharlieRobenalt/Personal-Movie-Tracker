@@ -1,7 +1,7 @@
 # Import sqlite3 and create a database
 import sqlite3
 # Connect to movies.db (or create it if it doesn't exist)
-conn = sqlite3.connect('movies.db')
+conn = sqlite3.connect('data/movies.db')
 cursor = conn.cursor()
 
 #Enable foreign key support
