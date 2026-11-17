@@ -12,8 +12,9 @@ cursor.execute('''
 CREATE TABLE IF NOT EXISTS movies (
     movie_id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL,
-    watch_date TEXT NOT NULL,
-    rating INTEGER NOT NULL check (rating BETWEEN 1 AND 5)
+    release_year INTEGER,
+    watch_date TEXT,
+    rating INTEGER check (rating IS NULL OR rating BETWEEN 1 AND 5)
 );
 ''')
 

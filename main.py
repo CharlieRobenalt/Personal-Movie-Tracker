@@ -76,8 +76,8 @@ def takeMovieDirectorInput():
 
 def takeMovieActorsInput():
     addActors = input("Would you like to add actors? (Y/N): ").strip().upper()
+    actors = []
     if addActors == 'Y':
-        actors = []
         while True:
             actor = input("Enter an actor's name (or type 'done' to finish): ").strip()
             if actor.lower() == 'done':
@@ -86,12 +86,12 @@ def takeMovieActorsInput():
                 actors.append(actor)
             else:
                 print("Invalid input. Please enter a non-empty actor name.")
-        return actors
+    return actors
 
 def takeMovieGenreInput():
     addGenre = input("Would you like to add a genre? (Y/N): ").strip().upper()
+    genres = []
     if addGenre == 'Y':
-        genres = []
         while True:
             genre = input("Enter the movie genre( or type 'done' to finish): ").strip()
             if genre.lower() == 'done':
@@ -113,9 +113,11 @@ def add_movie():
     if watch_status == 'Y':
         watch_year, watch_month = takeWatchDateInput()
         watch_rating = takeRatingInput()
+        watch_date = f"{watch_year}-{watch_month:02d}"
     else:
         watch_year, watch_month = None, None
         watch_rating = None
+        watch_date = None
     movie_director = takeMovieDirectorInput()
     movie_actors = takeMovieActorsInput()
     movie_genres = takeMovieGenreInput()
@@ -125,7 +127,6 @@ def add_movie():
     print(f"Actors: {', '.join(movie_actors) if movie_actors else 'None'}")
     print(f"Genres: {', '.join(movie_genres) if movie_genres else 'None'}")
 
-    watch_date = f"{watch_year}-{watch_month:02d}"
     save_movie(movie_title, watch_date, watch_rating, movie_director, movie_actors, movie_genres)
 
 
