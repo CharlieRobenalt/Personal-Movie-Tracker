@@ -1,8 +1,6 @@
 ### 
 # Begin by setting up via terminal input.
 ###
-from unittest import case
-
 from src.logger import save_movie
 from src.queries import get_watchlist, get_watched_movies, get_favorite_genres, get_favorite_directors, get_favorite_actors
 
