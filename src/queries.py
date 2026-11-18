@@ -4,7 +4,7 @@ def get_watchlist():
     conn = sqlite3.connect('data/movies.db')
     cursor = conn.cursor()
     cursor.execute("""
-        SELECT movie_id, title, release_date 
+        SELECT movie_id, title, release_year 
         FROM movies WHERE rating IS NULL
         ORDER BY title ASC
     """)
@@ -16,7 +16,7 @@ def get_watched_movies():
     conn = sqlite3.connect('data/movies.db')
     cursor = conn.cursor()
     cursor.execute("""
-        SELECT movie_id, title, release_date, watch_date, rating 
+        SELECT movie_id, title, release_year, watch_date, rating 
         FROM movies WHERE rating IS NOT NULL
         ORDER BY rating DESC, title ASC
     """)

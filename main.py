@@ -1,7 +1,10 @@
 ### 
 # Begin by setting up via terminal input.
 ###
+from unittest import case
+
 from src.logger import save_movie
+from src.queries import get_watchlist, get_watched_movies, get_favorite_genres, get_favorite_directors, get_favorite_actors
 
 def takeYNinput():
     while True:
@@ -104,8 +107,18 @@ def takeMovieGenreInput():
     return genres
 
 def Begin_Promt():
-    print("Welcome: Would you like to add a movie? (Y/N)")
-    return takeYNinput()
+    print("Welcome: What Would you like to do?")
+    user_choice = None
+    while user_choice not in ['1', '2', '3', '4', '5', '6', '7']:
+        print("1. Add a movie")
+        print("2. View watchlist")
+        print("3. View watched movies")
+        print("4. View favorite genres")
+        print("5. View favorite directors")
+        print("6. View favorite actors")
+        print("7. Exit")
+        user_choice = input().strip()
+    return user_choice
 
 def add_movie():
     movie_title = takeMovieTitleInput()
@@ -131,9 +144,33 @@ def add_movie():
     save_movie(movie_title, watch_date, watch_rating, movie_director, movie_actors, movie_genres, movie_release_year)
 
 
-add = Begin_Promt()
-if add == 'Y':
-    add_movie()
-
-else:
-    print("No movie added. Exiting the program.")
+user_input = Begin_Promt()
+while user_input != '7':
+    match user_input:
+        case '1':
+            add_movie()
+        case '2':
+            print("Watchlist:")
+            for movie in get_watchlist():
+                print(f" - {movie[1]} ({movie[2]})")
+        case '3':
+            print("Watched Movies:")
+            for movie in get_watched_movies():
+                print(f" - {movie[1]} ({movie[2]}) - Rating: {movie[4]}")
+        case '4':
+            print("Favorite Genres:")
+            for genre in get_favorite_genres():
+                print(f" - {genre[0]}: {genre[1]} movies, Average Rating: {genre[2]}")
+        case '5':
+            print("Favorite Directors:")
+            for director in get_favorite_directors():
+                print(f" - {director[0]}: {director[1]} movies, Average Rating: {director[2]}")
+        case '6':
+            print("Favorite Actors:")
+            for actor in get_favorite_actors():
+                print(f" - {actor[0]}: {actor[1]} movies, Average Rating: {actor[2]}")
+        case '7':
+            print("Exiting the program.")
+        case _:
+            print("Invalid choice. Please try again.")
+    user_input = Begin_Promt()
