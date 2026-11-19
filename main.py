@@ -185,8 +185,7 @@ def handle_update_delete():
                 print("Movie moved from watchlist to watched movies.")
             case '2':
                 movie_id = select_movie_id()
-
-                print("Would you like to update the title)? (Y/N)")
+                print("Would you like to update the title? (Y/N)")
                 change_title = takeYNinput()
                 new_title = None
                 if change_title == 'Y':
@@ -201,27 +200,44 @@ def handle_update_delete():
                 print("Movie information updated successfully.")
             case '3':
                 movie_id = select_movie_id()
-                new_director = takeMovieDirectorInput()
-                update_movie_director(movie_id, new_director)
-                print("Movie director updated successfully.")
+                new_director = input("Enter the name of the new director: ").strip().title()
+                if new_director:
+                    update_movie_director(movie_id, new_director)
+                    print("Director changed successfully.")
+                else:
+                    print("Please try again")
             case '4':
                 movie_id = select_movie_id()
                 new_actor = input("Enter the name of the actor to add: ").strip().title()
-                add_movie_actor(movie_id, new_actor)
-                print("Actor added successfully.")
+                if new_actor:
+                    add_movie_actor(movie_id, new_actor)
+                    print("Actor added successfully.")
+                else: 
+                    print("Please try again")
             case '5':
                 movie_id = select_movie_id()
                 delete_actor = input("Enter Actor name: ")
-                delete_movie_actor(movie_id, delete_actor)
+                if delete_actor:
+                    delete_movie_actor(movie_id, delete_actor)
+                    print("Actor deleted successfully")
+                else:
+                    print("Please try again")
             case '6':
                 movie_id = select_movie_id()
                 new_genre = input("Enter the name of the genre to add: ").strip().title()
-                add_movie_genre(movie_id, new_genre)
-                print("Genre added successfully.")
+                if new_genre:
+                    add_movie_genre(movie_id, new_genre)
+                    print("Genre added successfully.")
+                else:
+                    print("Please try again")
             case '7':
                 movie_id = select_movie_id()
                 delete_genre = input("Enter Genre name: ")
-                delete_movie_genre(movie_id, delete_genre)
+                if delete_genre:
+                    delete_movie_genre(movie_id, delete_genre)
+                    print("Genre deleted Successfully")
+                else:
+                    print("Please try again")
             case '8':
                 movie_id = select_movie_id()
                 print("Confirm the deletion")
@@ -230,8 +246,8 @@ def handle_update_delete():
                     delete_movie(movie_id)
                     print("Movie Deleted")
             case '9':
-                print("Returning to main menue")
-                return()
+                print("Returning to main menu")
+                return
 
 
 
