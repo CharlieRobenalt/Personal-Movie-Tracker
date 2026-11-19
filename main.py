@@ -3,8 +3,9 @@
 ###
 from src.logger import save_movie
 from src.queries import get_watchlist, get_watched_movies, get_favorite_genres, get_favorite_directors, get_favorite_actors
+from src.update_delete import watchList_watched, update_movie_info, update_movie_director, add_movie_actor, delete_movie_actor, add_movie_genre, delete_movie_genre, delete_movie
 
-def takeYNinput():
+def takeYNinput(): 
     while True:
         user_input = input("Please enter Y or N: ").strip().upper()
         if user_input in ['Y', 'N']:
@@ -107,14 +108,15 @@ def takeMovieGenreInput():
 def Begin_Promt():
     print("Welcome: What Would you like to do?")
     user_choice = None
-    while user_choice not in ['1', '2', '3', '4', '5', '6', '7']:
+    while user_choice not in ['1', '2', '3', '4', '5', '6', '7', '8']:
         print("1. Add a movie")
         print("2. View watchlist")
         print("3. View watched movies")
         print("4. View favorite genres")
         print("5. View favorite directors")
         print("6. View favorite actors")
-        print("7. Exit")
+        print("7. View Update/Delete Options")
+        print("8. Exit")
         user_choice = input().strip()
     return user_choice
 
@@ -141,20 +143,111 @@ def add_movie():
 
     save_movie(movie_title, watch_date, watch_rating, movie_director, movie_actors, movie_genres, movie_release_year)
 
+def select_movie_id(watchlist_only=False):
+    while True:
+        if watchlist_only:
+            print("Select a movie from the watchlist:")
+            movies = get_watchlist()
+        else:
+            print("Select a movie:")
+            movies = get_watchlist() + get_watched_movies()
+
+        for idx, movie in enumerate(movies, start=1):
+            print(f"{idx}. {movie[1]} ({movie[2]})")
+
+        selection = input("Enter the number of the movie: ").strip()
+        if selection.isdigit() and 1 <= int(selection) <= len(movies):
+            return movies[int(selection) - 1][0]  # Return the movie_id
+        else:
+            print("Invalid selection. Please try again.")
+
+def handle_update_delete():
+    while True:
+        print("Update/Delete Options:")
+        print("1. Move a movie from the watchlist to watched movies")
+        print("2. Update Movie Information")
+        print("3. Update Movie Director")
+        print("4. Add Movie Actor")
+        print("5. Remove Movie Actor")
+        print("6. Add Movie Genre")
+        print("7. Remove Movie Genre")
+        print("8. Delete Movie")
+        print("9. Return to main menu")
+
+        user_input = input("Enter your choice: ").strip()
+
+        match user_input:
+            case '1':
+                movie_id = select_movie_id(watchlist_only=True)
+                watch_year, watch_month = takeWatchDateInput()
+                watch_rating = takeRatingInput()
+                watchList_watched(movie_id, f"{watch_year}-{watch_month:02d}", watch_rating)
+                print("Movie moved from watchlist to watched movies.")
+            case '2':
+                movie_id = select_movie_id()
+
+                print("Would you like to update the title)? (Y/N)")
+                change_title = takeYNinput()
+                new_title = None
+                if change_title == 'Y':
+                    new_title = takeMovieTitleInput()
+
+                print("Would you like to update the release year? (Y/N)")
+                change_release_year = takeYNinput()
+                new_release_year = None
+                if change_release_year == 'Y':
+                    new_release_year = takeReleaseYearInput()
+                update_movie_info(movie_id, title=new_title, release_year=new_release_year)
+                print("Movie information updated successfully.")
+            case '3':
+                movie_id = select_movie_id()
+                new_director = takeMovieDirectorInput()
+                update_movie_director(movie_id, new_director)
+                print("Movie director updated successfully.")
+            case '4':
+                movie_id = select_movie_id()
+                new_actor = input("Enter the name of the actor to add: ").strip().title()
+                add_movie_actor(movie_id, new_actor)
+                print("Actor added successfully.")
+            case '5':
+                movie_id = select_movie_id()
+                delete_actor = input("Enter Actor name: ")
+                delete_movie_actor(movie_id, delete_actor)
+            case '6':
+                movie_id = select_movie_id()
+                new_genre = input("Enter the name of the genre to add: ").strip().title()
+                add_movie_genre(movie_id, new_genre)
+                print("Genre added successfully.")
+            case '7':
+                movie_id = select_movie_id()
+                delete_genre = input("Enter Genre name: ")
+                delete_movie_genre(movie_id, delete_genre)
+            case '8':
+                movie_id = select_movie_id()
+                print("Confirm the deletion")
+                y_n = takeYNinput()
+                if y_n == 'Y':
+                    delete_movie(movie_id)
+                    print("Movie Deleted")
+            case '9':
+                print("Returning to main menue")
+                return()
+
+
 
 user_input = Begin_Promt()
-while user_input != '7':
+while user_input != '8':
     match user_input:
         case '1':
             add_movie()
         case '2':
             print("Watchlist:")
             for movie in get_watchlist():
-                print(f" - {movie[1]} ({movie[2]})")
+                print(f" {movie[0]} - {movie[1]} ({movie[2]})")
         case '3':
             print("Watched Movies:")
             for movie in get_watched_movies():
-                print(f" - {movie[1]} ({movie[2]}) - Rating: {movie[4]}")
+                print(f" {movie[0]} - {movie[1]} ({movie[2]}) - Rating: {movie[4]}")
         case '4':
             print("Favorite Genres:")
             for genre in get_favorite_genres():
@@ -168,7 +261,9 @@ while user_input != '7':
             for actor in get_favorite_actors():
                 print(f" - {actor[0]}: {actor[1]} movies, Average Rating: {actor[2]}")
         case '7':
-            print("Exiting the program.")
+            handle_update_delete()
         case _:
             print("Invalid choice. Please try again.")
     user_input = Begin_Promt()
+
+

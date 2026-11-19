@@ -7,7 +7,7 @@
 # delete_movie can remove a movie from the database
 
 import sqlite3
-from logger import get_or_create_person, get_or_create_genre
+from src.logger import get_or_create_person, get_or_create_genre
 
 # Because the Watchlist and Watched Movies are stored in the same table,
 # this function updates the watch_date and rating of a movie to move it
@@ -85,6 +85,9 @@ def add_movie_actor(movie_id, actor_name):
         INSERT OR IGNORE INTO movie_credits
         (movie_id, person_id, role) VALUES (?, ?, 'actor')
     """, (movie_id, person_id))
+
+    conn.commit()
+    conn.close()
 
 def add_movie_genre(movie_id, genre_name):
     conn = sqlite3.connect('data/movies.db')
