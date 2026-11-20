@@ -144,14 +144,17 @@ def add_movie():
     save_movie(movie_title, watch_date, watch_rating, movie_director, movie_actors, movie_genres, movie_release_year)
 
 def select_movie_id(watchlist_only=False):
-    while True:
-        if watchlist_only:
-            print("Select a movie from the watchlist:")
-            movies = get_watchlist()
-        else:
-            print("Select a movie:")
-            movies = get_watchlist() + get_watched_movies()
+    if watchlist_only:
+        movies = get_watchlist()
+    else:
+        movies = get_watchlist() + get_watched_movies()
 
+    if not movies:
+        print("No movies Available")
+        return None
+    
+    while True:
+        print("Select A Movie: ")
         for idx, movie in enumerate(movies, start=1):
             print(f"{idx}. {movie[1]} ({movie[2]})")
 
@@ -179,76 +182,85 @@ def handle_update_delete():
         match user_input:
             case '1':
                 movie_id = select_movie_id(watchlist_only=True)
-                watch_year, watch_month = takeWatchDateInput()
-                watch_rating = takeRatingInput()
-                watchList_watched(movie_id, f"{watch_year}-{watch_month:02d}", watch_rating)
-                print("Movie moved from watchlist to watched movies.")
+                if movie_id is not None:
+                    watch_year, watch_month = takeWatchDateInput()
+                    watch_rating = takeRatingInput()
+                    watchList_watched(movie_id, f"{watch_year}-{watch_month:02d}", watch_rating)
+                    print("Movie moved from watchlist to watched movies.")
             case '2':
                 movie_id = select_movie_id()
-                print("Would you like to update the title? (Y/N)")
-                change_title = takeYNinput()
-                new_title = None
-                if change_title == 'Y':
-                    new_title = takeMovieTitleInput()
+                if movie_id is not None:
+                    print("Would you like to update the title? (Y/N)")
+                    change_title = takeYNinput()
+                    new_title = None
+                    if change_title == 'Y':
+                        new_title = takeMovieTitleInput()
 
-                print("Would you like to update the release year? (Y/N)")
-                change_release_year = takeYNinput()
-                new_release_year = None
-                if change_release_year == 'Y':
-                    new_release_year = takeReleaseYearInput()
-                update_movie_info(movie_id, title=new_title, release_year=new_release_year)
-                print("Movie information updated successfully.")
+                    print("Would you like to update the release year? (Y/N)")
+                    change_release_year = takeYNinput()
+                    new_release_year = None
+                    if change_release_year == 'Y':
+                        new_release_year = takeReleaseYearInput()
+                    update_movie_info(movie_id, title=new_title, release_year=new_release_year)
+                    print("Movie information updated successfully.")
             case '3':
                 movie_id = select_movie_id()
-                new_director = input("Enter the name of the new director: ").strip().title()
-                if new_director:
-                    update_movie_director(movie_id, new_director)
-                    print("Director changed successfully.")
-                else:
-                    print("Please try again")
+                if movie_id is not None:
+                    new_director = input("Enter the name of the new director: ").strip().title()
+                    if new_director:
+                        update_movie_director(movie_id, new_director)
+                        print("Director changed successfully.")
+                    else:
+                        print("Please try again")
             case '4':
                 movie_id = select_movie_id()
-                new_actor = input("Enter the name of the actor to add: ").strip().title()
-                if new_actor:
-                    add_movie_actor(movie_id, new_actor)
-                    print("Actor added successfully.")
-                else: 
-                    print("Please try again")
+                if movie_id is not None:
+                    new_actor = input("Enter the name of the actor to add: ").strip().title()
+                    if new_actor:
+                        add_movie_actor(movie_id, new_actor)
+                        print("Actor added successfully.")
+                    else: 
+                        print("Please try again")
             case '5':
                 movie_id = select_movie_id()
-                delete_actor = input("Enter Actor name: ")
-                if delete_actor:
-                    delete_movie_actor(movie_id, delete_actor)
-                    print("Actor deleted successfully")
-                else:
-                    print("Please try again")
+                if movie_id is not None:
+                    delete_actor = input("Enter Actor name: ").strip().title()
+                    if delete_actor:
+                        delete_movie_actor(movie_id, delete_actor)
+                        print("Actor deleted successfully")
+                    else:
+                        print("Please try again")
             case '6':
                 movie_id = select_movie_id()
-                new_genre = input("Enter the name of the genre to add: ").strip().title()
-                if new_genre:
-                    add_movie_genre(movie_id, new_genre)
-                    print("Genre added successfully.")
-                else:
-                    print("Please try again")
+                if movie_id is not None:
+                    new_genre = input("Enter the name of the genre to add: ").strip().title()
+                    if new_genre:
+                        add_movie_genre(movie_id, new_genre)
+                        print("Genre added successfully.")
+                    else:
+                        print("Please try again")
             case '7':
                 movie_id = select_movie_id()
-                delete_genre = input("Enter Genre name: ")
-                if delete_genre:
-                    delete_movie_genre(movie_id, delete_genre)
-                    print("Genre deleted Successfully")
-                else:
-                    print("Please try again")
+                if movie_id is not None:
+                    delete_genre = input("Enter Genre name: ").strip().title()
+                    if delete_genre:
+                        delete_movie_genre(movie_id, delete_genre)
+                        print("Genre deleted Successfully")
+                    else:
+                        print("Please try again")
             case '8':
                 movie_id = select_movie_id()
-                print("Confirm the deletion")
-                y_n = takeYNinput()
-                if y_n == 'Y':
-                    delete_movie(movie_id)
-                    print("Movie Deleted")
+                if movie_id is not None:
+                    print("Confirm the deletion")
+                    y_n = takeYNinput()
+                    if y_n == 'Y':
+                        delete_movie(movie_id)
+                        print("Movie Deleted")
             case '9':
                 print("Returning to main menu")
                 return
-
+            case _:
+                print("Invalid choice. Please try again.")
 
 
 user_input = Begin_Promt()
